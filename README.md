@@ -29,3 +29,7 @@ The Render web service runs on its free tier, and player data is stored in a fre
 4. Paste the PostgreSQL URL when Render asks for `DATABASE_URL`, then deploy.
 
 Render generates `SECRET_KEY` automatically. Do not commit database URLs or secret keys to the repository.
+
+## Neon MCP
+
+The workspace includes a VS Code MCP entry for Neon. Open the MCP server controls for **Neon**, start it, and complete the OAuth sign-in in your browser. Refresh the Copilot/agent session after authorization if the Neon tools do not appear. The server is configured not to return database secrets.
