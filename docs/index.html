@@ -42,6 +42,20 @@
             <button id="newGameBtn" class="button button-muted" type="button" disabled>New round</button>
           </div>
           <div id="board" class="board" aria-label="Guess board" aria-live="polite"></div>
+          <section class="clue-grid" aria-label="Letter clues" aria-live="polite">
+            <div class="clue-card clue-correct">
+              <h3>Correct letters</h3>
+              <div id="correctLetters" class="clue-letters"><span class="clue-empty">None yet</span></div>
+            </div>
+            <div class="clue-card clue-misplaced">
+              <h3>Misplaced letters</h3>
+              <div id="misplacedLetters" class="clue-letters"><span class="clue-empty">None yet</span></div>
+            </div>
+            <div class="clue-card clue-incorrect">
+              <h3>Incorrect letters</h3>
+              <div id="incorrectLetters" class="clue-letters"><span class="clue-empty">None yet</span></div>
+            </div>
+          </section>
           <p id="status" class="status" role="status">Choose a local profile to play.</p>
           <form id="guessForm" class="guess-form">
             <label class="sr-only" for="guessInput">Your guess</label>

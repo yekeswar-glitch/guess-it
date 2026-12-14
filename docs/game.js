@@ -77,6 +77,7 @@ function loadRound() {
     }
   }
   if (!round) startRound();
+  guessInput.maxLength = wordLength();
   renderBoard();
   renderStats();
   if (round.isOver) {
@@ -145,16 +146,17 @@ function renderBoard() {
     return;
   }
   const length = round.word.length;
+  const lastGuess = round.guesses[round.guesses.length - 1];
+  const visibleGuess = guessInput.value
+    ? { value: guessInput.value.toLowerCase(), result: [] }
+    : lastGuess || { value: '', result: [] };
   boardEl.style.setProperty('--word-length', length);
-  boardEl.innerHTML = Array.from({ length: MAX_TURNS }, (_, row) => {
-    const guess = round.guesses[row];
-    const cells = Array.from({ length }, (_, col) => {
-      const letter = guess?.value?.[col] || '';
-      const result = guess?.result?.[col] || '';
-      return `<div class="tile ${result} ${letter ? 'filled' : ''}">${letter}</div>`;
-    }).join('');
-    return `<div class="board-row" style="--word-length:${length}">${cells}</div>`;
+  const cells = Array.from({ length }, (_, col) => {
+    const letter = visibleGuess.value[col] || '';
+    const result = visibleGuess.result[col] || '';
+    return `<div class="tile ${result} ${letter ? 'filled' : ''}">${letter}</div>`;
   }).join('');
+  boardEl.innerHTML = `<div class="board-row" style="--word-length:${length}">${cells}</div>`;
 }
 
 function renderStats() {
@@ -166,6 +168,36 @@ function renderStats() {
   $('highScoreValue').textContent = profile?.highScore ?? 0;
   $('highestLevelValue').textContent = profile?.highestLevel ?? 1;
   $('winsValue').textContent = profile?.wins ?? 0;
+  renderLetterClues();
+}
+
+function renderLetterClues() {
+  const priorities = { wrong: 1, misplaced: 2, correct: 3 };
+  const knownLetters = new Map();
+  for (const guess of round?.guesses || []) {
+    for (let index = 0; index < guess.value.length; index += 1) {
+      const letter = guess.value[index];
+      const result = guess.result[index];
+      if ((priorities[result] || 0) > (priorities[knownLetters.get(letter)] || 0)) {
+        knownLetters.set(letter, result);
+      }
+    }
+  }
+
+  const groups = {
+    correctLetters: 'correct',
+    misplacedLetters: 'misplaced',
+    incorrectLetters: 'wrong'
+  };
+  for (const [elementId, result] of Object.entries(groups)) {
+    const letters = [...knownLetters]
+      .filter(([, status]) => status === result)
+      .map(([letter]) => letter)
+      .sort();
+    $(elementId).innerHTML = letters.length
+      ? letters.map((letter) => `<span class="clue-badge">${letter.toUpperCase()}</span>`).join('')
+      : '<span class="clue-empty">None yet</span>';
+  }
 }
 
 function submitGuess(event) {
@@ -219,6 +251,10 @@ profileForm.addEventListener('submit', (event) => {
 });
 
 guessForm.addEventListener('submit', submitGuess);
+guessInput.addEventListener('input', () => {
+  guessInput.value = guessInput.value.replace(/[^a-z]/gi, '').slice(0, wordLength()).toLowerCase();
+  renderBoard();
+});
 newGameBtn.addEventListener('click', () => {
   if (profile) startRound();
 });

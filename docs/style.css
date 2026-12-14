@@ -64,6 +64,16 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(167, 243, 
 .tile.misplaced { border-color: var(--gold); background: var(--gold); color: #30250b; }
 .tile.wrong { border-color: var(--wrong); background: var(--wrong); }
 
+.clue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+.clue-card { min-width: 0; min-height: 82px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: rgba(14, 22, 40, .78); }
+.clue-card h3 { margin: 0 0 9px; color: var(--muted); font-size: .68rem; font-weight: 700; }
+.clue-letters { display: flex; flex-wrap: wrap; gap: 5px; }
+.clue-badge { display: inline-grid; min-width: 23px; height: 23px; place-items: center; padding: 0 5px; border-radius: 6px; font-size: .76rem; font-weight: 850; }
+.clue-correct .clue-badge { background: var(--correct); color: #09291c; }
+.clue-misplaced .clue-badge { background: var(--gold); color: #30250b; }
+.clue-incorrect .clue-badge { background: var(--wrong); color: var(--text); }
+.clue-empty { color: #70809a; font-size: .72rem; }
+
 .status { min-height: 46px; margin: 10px 0 14px; color: #d7dfef; font-size: .9rem; line-height: 1.5; }
 .guess-form { display: flex; gap: 9px; }
 .guess-form input { flex: 1; text-transform: lowercase; }
@@ -108,4 +118,6 @@ footer { padding: 24px 0 32px; color: #7d8aa4; font-size: .77rem; text-align: ce
   .round-heading { align-items: flex-start; }
   .board-row { gap: 5px; }
   .board { gap: 5px; }
+  .clue-card { padding: 8px 6px; }
+  .clue-card h3 { font-size: .61rem; }
 }
