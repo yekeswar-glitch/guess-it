@@ -32,4 +32,29 @@ Render generates `SECRET_KEY` automatically. Do not commit database URLs or secr
 
 ## Neon MCP
 
-The workspace includes a VS Code MCP entry for Neon. Open the MCP server controls for **Neon**, start it, and complete the OAuth sign-in in your browser. Refresh the Copilot/agent session after authorization if the Neon tools do not appear. The server is configured not to return database secrets.
+For GitHub Copilot cloud agent, add this read-only Neon MCP JSON in **Repository Settings → Copilot → MCP servers**:
+
+```json
+{
+  "mcpServers": {
+    "neon": {
+      "type": "http",
+      "url": "https://mcp.neon.tech/mcp?readonly=true",
+      "headers": {
+        "Authorization": "Bearer $COPILOT_MCP_NEON_API_KEY"
+      },
+      "tools": [
+        "describe_project",
+        "list_branches",
+        "describe_branch",
+        "get_database_tables",
+        "describe_table_schema",
+        "search_docs",
+        "get_doc"
+      ]
+    }
+  }
+}
+```
+
+Add a Copilot agent secret named `COPILOT_MCP_NEON_API_KEY` containing a Neon API key, then save the MCP configuration. Never put the key itself in this repository. Refresh the Copilot agent session after saving so the Neon tools become available.

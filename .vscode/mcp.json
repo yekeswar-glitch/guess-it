@@ -1,8 +1,0 @@
-{
-  "servers": {
-    "Neon": {
-      "type": "http",
-      "url": "https://mcp.neon.tech/mcp?category=projects&category=branches&category=endpoints&category=querying&category=schema&secrets=none"
-    }
-  }
-}
