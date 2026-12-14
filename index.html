@@ -1,101 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Word Guessing Game</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0; url=./docs/" />
+    <title>Guess It — Word Puzzle</title>
+    <link rel="canonical" href="https://yekeswar-glitch.github.io/guess-it/docs/" />
   </head>
   <body>
-    <main class="container">
-      <header class="topbar">
-        <div>
-          <h1>Word Guessing</h1>
-          <p class="subtitle">Guess the hidden word before your 6 turns run out.</p>
-        </div>
-        <div id="account" class="account">
-          <button id="loginOpenBtn" class="secondary" type="button">Login</button>
-          <button id="registerOpenBtn" class="primary" type="button">Create account</button>
-        </div>
-      </header>
-
-      <div class="game-layout">
-        <section class="board-panel">
-          <div id="board" class="board" aria-live="polite"></div>
-
-          <div id="keyboard" class="keyboard" aria-label="Keyboard"></div>
-
-          <div id="status" class="status">Loading game...</div>
-
-          <div class="input-row">
-            <input id="guessInput" type="text" maxlength="7" placeholder="Enter a word" aria-label="Guess the word" />
-            <button id="guessBtn" class="primary" type="button">Guess</button>
-            <button id="newGameBtn" class="secondary" type="button">New Game</button>
-          </div>
-        </section>
-
-        <aside class="sidebar">
-          <h2>Game Info</h2>
-
-          <div class="meta">
-            <div class="meta-item">
-              <span class="label">Level</span>
-              <span id="levelValue" class="value">1</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">Word Length</span>
-              <span id="wordLengthValue" class="value">5 letters</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">Turns Left</span>
-              <span id="turnsLeftValue" class="value">6 turns left</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">Score</span>
-              <span id="scoreValue" class="value">0</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">High Score</span>
-              <span id="highScoreValue" class="value">0</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">Highest Level</span>
-              <span id="highestLevelValue" class="value">1</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">Wins</span>
-              <span id="winsValue" class="value">0</span>
-            </div>
-          </div>
-
-          <div>
-            <h3>Incorrect Letters</h3>
-            <div id="incorrectList" class="list-box"><span class="empty">None yet</span></div>
-          </div>
-
-          <div style="margin-top: 18px;">
-            <h3>Misplaced Letters</h3>
-            <div id="misplacedList" class="list-box"><span class="empty">None yet</span></div>
-          </div>
-        </aside>
-      </div>
-    </main>
-
-    <div id="authModal" class="modal" hidden>
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-        <button id="authCloseBtn" class="close-btn" type="button" aria-label="Close">&times;</button>
-        <h2 id="authTitle">Login</h2>
-        <form id="authForm">
-          <label for="usernameInput">Username</label>
-          <input id="usernameInput" name="username" autocomplete="username" minlength="3" maxlength="20" required />
-          <label for="passwordInput">Password</label>
-          <input id="passwordInput" name="password" type="password" autocomplete="current-password" minlength="6" required />
-          <button id="authSubmitBtn" class="primary auth-submit" type="submit">Login</button>
-        </form>
-        <p id="authMessage" class="auth-message" aria-live="polite"></p>
-      </div>
-    </div>
-
-    <script src="script.js"></script>
+    <p>Opening the playable game… <a href="./docs/">Click here if you are not redirected.</a></p>
+    <script>window.location.replace(new URL("./docs/", window.location.href));</script>
   </body>
 </html>

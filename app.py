@@ -20,6 +20,7 @@ faker = Faker()
 MAX_TURNS = 6
 DATABASE_URL = os.environ.get("DATABASE_URL")
 DATABASE = Path(os.environ.get("DATABASE_PATH", Path(__file__).with_name("guess_it.db")))
+BACKEND_DIR = Path(__file__).with_name("backend")
 
 
 class DatabaseConnection:
@@ -156,17 +157,17 @@ init_db()
 
 @app.route("/")
 def index():
-    return send_file(Path(__file__).with_name("index.html"))
+    return send_file(BACKEND_DIR / "index.html")
 
 
-@app.route("/style.css")
+@app.route("/backend/style.css")
 def css():
-    return send_file(Path(__file__).with_name("style.css"))
+    return send_file(BACKEND_DIR / "style.css")
 
 
-@app.route("/script.js")
+@app.route("/backend/script.js")
 def js():
-    return send_file(Path(__file__).with_name("script.js"))
+    return send_file(BACKEND_DIR / "script.js")
 
 
 @app.route("/healthz")
