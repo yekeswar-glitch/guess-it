@@ -1,4 +1,4 @@
-Just A Word Guessing Game built with Flask and SQLite.
+A Word Guessing Game built with Flask, SQLite for local development, and PostgreSQL for hosted deployments.
 
 ## Features
 
@@ -16,3 +16,16 @@ python -m venv .venv
 ```
 
 Open `http://127.0.0.1:5000`.
+
+## Free public deployment
+
+The Render web service runs on its free tier, and player data is stored in a free PostgreSQL database. The free web service may sleep when idle, so the first visit after inactivity can take a little longer.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/yekeswar-glitch/guess-it)
+
+1. Create a free PostgreSQL database with a provider such as [Neon](https://neon.tech/).
+2. Copy its PostgreSQL connection URL. Use the pooled URL if the provider offers one.
+3. In Render, choose **New → Blueprint**, connect this repository, and follow the prompts from `render.yaml`.
+4. Paste the PostgreSQL URL when Render asks for `DATABASE_URL`, then deploy.
+
+Render generates `SECRET_KEY` automatically. Do not commit database URLs or secret keys to the repository.
