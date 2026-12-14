@@ -3,12 +3,94 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0; url=./docs/" />
+    <meta name="theme-color" content="#10172b" />
     <title>Guess It — Word Puzzle</title>
-    <link rel="canonical" href="https://yekeswar-glitch.github.io/guess-it/docs/" />
+    <link rel="stylesheet" href="./style.css?v=2" />
   </head>
   <body>
-    <p>Opening the playable game… <a href="./docs/">Click here if you are not redirected.</a></p>
-    <script>window.location.replace(new URL("./docs/", window.location.href));</script>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Guess It home">
+          <span class="brand-mark">G</span>
+          <span>guess<span class="brand-accent">it</span></span>
+        </a>
+        <span class="local-note">Progress is saved in this browser</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">A LITTLE WORD CHALLENGE</p>
+        <h1>Find the hidden word.</h1>
+        <p class="lede">Six guesses. One word. Green is right, gold is in the word, gray is not.</p>
+      </section>
+
+      <form id="profileForm" class="profile-bar">
+        <label for="playerName">Local player profile</label>
+        <div class="profile-controls">
+          <input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Choose a name" required />
+          <button class="button button-muted" type="submit">Load profile</button>
+        </div>
+        <span id="profileName" class="profile-status">Choose a name to start</span>
+      </form>
+
+      <div class="game-grid">
+        <section class="game-card" aria-label="Word guessing game">
+          <div class="round-heading">
+            <div>
+              <span class="eyebrow">LEVEL <span id="levelValue">1</span></span>
+              <h2 id="roundTitle">Your next word</h2>
+            </div>
+            <button id="newGameBtn" class="button button-muted" type="button" disabled>New round</button>
+          </div>
+          <div id="board" class="board" aria-label="Guess board" aria-live="polite"></div>
+          <section class="clue-grid" aria-label="Letter clues" aria-live="polite">
+            <div class="clue-card clue-correct">
+              <h3>Correct letters</h3>
+              <div id="correctLetters" class="clue-letters"><span class="clue-empty">None yet</span></div>
+            </div>
+            <div class="clue-card clue-misplaced">
+              <h3>Misplaced letters</h3>
+              <div id="misplacedLetters" class="clue-letters"><span class="clue-empty">None yet</span></div>
+            </div>
+            <div class="clue-card clue-incorrect">
+              <h3>Incorrect letters</h3>
+              <div id="incorrectLetters" class="clue-letters"><span class="clue-empty">None yet</span></div>
+            </div>
+          </section>
+          <p id="status" class="status" role="status">Choose a local profile to play.</p>
+          <form id="guessForm" class="guess-form">
+            <label class="sr-only" for="guessInput">Your guess</label>
+            <input id="guessInput" type="text" maxlength="10" placeholder="Type your guess" autocomplete="off" autocapitalize="none" disabled required />
+            <button id="guessBtn" class="button button-primary" type="submit" disabled>Submit guess</button>
+          </form>
+          <div class="legend" aria-label="Letter colors">
+            <span><i class="dot dot-correct"></i>Correct spot</span>
+            <span><i class="dot dot-misplaced"></i>In the word</span>
+            <span><i class="dot dot-wrong"></i>Not in the word</span>
+          </div>
+        </section>
+
+        <aside class="stats-card">
+          <div class="stats-heading">
+            <p class="eyebrow">YOUR PROGRESS</p>
+            <h2>Player stats</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat"><span>Word length</span><strong id="wordLengthValue">—</strong></div>
+            <div class="stat"><span>Guesses left</span><strong id="turnsLeftValue">6</strong></div>
+            <div class="stat"><span>Current score</span><strong id="scoreValue">0</strong></div>
+            <div class="stat"><span>Best score</span><strong id="highScoreValue">0</strong></div>
+            <div class="stat"><span>Highest level</span><strong id="highestLevelValue">1</strong></div>
+            <div class="stat"><span>Words solved</span><strong id="winsValue">0</strong></div>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">i</span>
+            <p>This quick version saves progress only in this browser. It has no password login or cross-device sync.</p>
+          </div>
+          <a class="repo-link" href="https://github.com/yekeswar-glitch/guess-it">View project on GitHub <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <footer>Made for curious minds. Take your time and have fun.</footer>
+    </main>
+    <script src="./game.js?v=2"></script>
   </body>
 </html>
