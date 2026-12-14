@@ -19,7 +19,7 @@ Open `http://127.0.0.1:5000`.
 
 ## Static GitHub Pages version
 
-The static edition is published at [yekeswar-glitch.github.io/guess-it](https://yekeswar-glitch.github.io/guess-it/). It works without a server; profiles and progress are stored only in the current browser and do not sync across devices. The Flask deployment below is still required for real accounts and shared database persistence.
+The static edition is configured to publish at [yekeswar-glitch.github.io/guess-it](https://yekeswar-glitch.github.io/guess-it/) once GitHub Pages is enabled for the repository. It works without a server; profiles and progress are stored only in the current browser and do not sync across devices. The Flask deployment below is still required for real accounts and shared database persistence.
 
 ## Free public deployment
 
