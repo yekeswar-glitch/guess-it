@@ -17,6 +17,10 @@ python -m venv .venv
 
 Open `http://127.0.0.1:5000`.
 
+## Static GitHub Pages version
+
+The static edition is published at [yekeswar-glitch.github.io/guess-it](https://yekeswar-glitch.github.io/guess-it/). It works without a server; profiles and progress are stored only in the current browser and do not sync across devices. The Flask deployment below is still required for real accounts and shared database persistence.
+
 ## Free public deployment
 
 The Render web service runs on its free tier, and player data is stored in a free PostgreSQL database. The free web service may sleep when idle, so the first visit after inactivity can take a little longer.
